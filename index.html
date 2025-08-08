@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💘 Calculadora del Amor 💘</title>
+<style>
+  :root{
+    --bg1:#ff9a9e; --bg2:#fad0c4; --accent:#ff4d6d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter, Poppins, sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card{
+    width:100%; max-width:460px; background:rgba(255,255,255,0.08);
+    border-radius:16px; padding:22px; backdrop-filter: blur(6px);
+    box-shadow:0 6px 30px rgba(0,0,0,0.12); color:#fff; text-align:center;
+    animation:enter .45s ease;
+  }
+  h1{margin:0 0 8px; font-size:1.6rem}
+  p.lead{margin:0 0 18px; opacity:0.95}
+  input[type=number]{
+    width:180px; padding:10px 12px; border-radius:10px; border:none;
+    outline:none; text-align:center; font-size:1rem; margin-bottom:12px;
+  }
+  .controls{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+  button{
+    padding:10px 16px; border-radius:10px; border:none; cursor:pointer;
+    background:var(--accent); color:#fff; font-weight:600; transition:all .18s;
+  }
+  button.secondary{background:transparent; border:2px solid rgba(255,255,255,0.16)}
+  button:hover{transform:translateY(-3px)}
+  .resultado{margin-top:18px; min-height:56px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.1rem}
+  .small{font-size:0.85rem; opacity:0.9; margin-top:8px}
+  .toggle{display:flex; gap:6px; align-items:center; justify-content:center; margin-top:10px}
+  .tag{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.06)}
+  @keyframes enter{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>💘 Calculadora del Amor</h1>
+    <p class="lead">Poné tu edad y descubrí (con humor) cuánto falta para encontrar al amor.</p>
+
+    <input id="edad" type="number" placeholder="Tu edad" min="1" />
+    <div class="controls">
+      <button onclick="calcular()">Calcular</button>
+      <button class="secondary" onclick="resetear()">Reset</button>
+    </div>
+
+    <div class="toggle small">
+      <span class="tag">Modo:</span>
+      <label style="margin-left:6px"><input id="modoRomantico" type="checkbox" /> Romántico</label>
+    </div>
+
+    <div id="resultado" class="resultado"></div>
+    <div class="small">Diseño simple para GitHub Pages / Termux</div>
+  </div>
+
+<script>
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+const mensajesEspeciales = [
+  "Tranqui… lo conocés mañana a la tarde 😏",
+  "El amor llega cuando menos lo esperes… o en 2 horas ⏳",
+  "Ya está en camino, pero se perdió el colectivo 🚌",
+  "En cuanto termines esta página… 💌",
+  "Prepárate… falta muy poquito ❤️",
+  "Tené lista la playlist, lo vas a conocer en un día de lluvia ☔"
+];
+
+const mensajesBroma = [
+  "¿Amor? Probá con otra app 😅",
+  "Lo vas a encontrar cuando dejes el celular 1 hora.",
+  "Está cerca, pero con otra persona 😬",
+  "Actualizá esta página, a ver si aparece."
+];
+
+function calcular(){
+  const res = document.getElementById('resultado');
+  const edad = Number(document.getElementById('edad').value);
+  const romantico = document.getElementById('modoRomantico').checked;
+
+  if(!edad || edad<=0 || edad>120){ res.innerText = "Poné una edad válida 😏"; return; }
+
+  // 45% chance mensaje especial corto
+  if(Math.random() < 0.45){
+    const pool = romantico ? mensajesEspeciales : mensajesBroma.concat(mensajesEspeciales);
+    res.innerText = pool[Math.floor(Math.random()*pool.length)];
+    return;
+  }
+
+  // generar tiempo creíble
+  let años = randInt(0,6);
+  let meses = randInt(0,11);
+  let dias = randInt(1,28);
+
+  // suavizar probabilidades según edad (ej: si sos mayor, acortar un poco)
+  if(edad >= 35){
+    años = Math.max(0, años - 1);
+    meses = Math.max(0, Math.floor(meses*0.6));
+  }
+
+  if(años === 0 && meses === 0 && dias < 6){
+    res.innerText = romantico ? "Tranqui… lo conocés en menos de una semana 💖" : "Casi ya, paciencia (o suerte) 😅";
+    return;
+  }
+
+  // formar texto bonito
+  const partes = [];
+  if(años > 0) partes.push(`${años} año${años>1?"s":""}`);
+  if(meses > 0) partes.push(`${meses} mes${meses>1?"es":""}`);
+  if(dias > 0) partes.push(`${dias} día${dias>1?"s":""}`);
+
+  const texto = (romantico ? "Te falta " : "Estimado: falta ") + partes.join(', ') + (romantico ? " 💘" : "");
+  res.innerText = texto;
+}
+
+function resetear(){
+  document.getElementById('edad').value = '';
+  document.getElementById('resultado').innerText = '';
+  document.getElementById('modoRomantico').checked = false;
+}
+</script>
+</body>
+</html>
